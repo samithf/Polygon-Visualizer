@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Polygon Visualizer - Closest Point</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- header -->
+    <header>
+      <h1>Polygon Visualizer — Closest Point in Polygon</h1>
+    </header>
+
+    <!-- content -->
+    <div class="container">
+      <!-- side nav -->
+      <aside class="panel">
+        <div class="controls">
+          <!-- Polygon presets -->
+          <div class="row">
+            <label for="polySelect">Polygon preset</label>
+            <select id="polySelect" aria-label="Polygon preset">
+              <option value="square">Square</option>
+              <option value="concaveL">Concave "L"</option>
+              <option value="triangle">Triangle</option>
+              <option value="custom">Custom (click to add)</option>
+            </select>
+          </div>
+
+          <!-- custom controls -->
+          <div class="row" id="customControls" hidden>
+            <div style="display: flex; gap: 6px; flex-wrap: wrap">
+              <button id="btnReset" class="inline" type="button" title="Clear all custom vertices">
+                Reset Custom
+              </button>
+            </div>
+            <div class="hint">
+              Custom mode: Click canvas to add vertices in order. Close when at least 3 points.
+            </div>
+          </div>
+
+          <!-- status -->
+          <div class="row">
+            <div class="stat" aria-live="polite" id="status">Distance: — | Closest: —</div>
+          </div>
+          <div class="legend" aria-hidden="true">
+            <span class="chip"><span class="dot poly"></span> Polygon</span>
+            <span class="chip"><span class="dot pos"></span> Test point (pos)</span>
+            <span class="chip"><span class="dot closest"></span> Closest point</span>
+            <span class="chip"><span class="dot segment"></span> Segment pos → closest</span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="panel" style="min-width: 0">
+        <div class="canvas-wrap" id="canvasWrap" style="height: 70vh; min-height: 360px">
+          <canvas id="canvas" width="800" height="600" aria-label="Polygon canvas"></canvas>
+        </div>
+      </main>
+    </div>
+
+    <script type="module" src="script.js"></script>
+    <script type="module" src="sanity-tests.js"></script>
+  </body>
+</html>
